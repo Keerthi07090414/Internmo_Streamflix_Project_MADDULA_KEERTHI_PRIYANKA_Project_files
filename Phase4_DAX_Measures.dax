@@ -1,0 +1,58 @@
+// Create a one-row table called Measures and store all measures below in it.
+
+Total Watch Hours = DIVIDE(SUM(watch_history[watch_duration_min]), 60)
+
+Plays = COUNTROWS(watch_history)
+
+Subscribers = DISTINCTCOUNT(subscribers[subscriber_id])
+
+Active Subscribers =
+CALCULATE(DISTINCTCOUNT(subscribers[subscriber_id]), subscribers[is_active] = TRUE())
+
+Active Rate = DIVIDE([Active Subscribers], [Subscribers])
+
+Churn Rate = 1 - [Active Rate]
+
+Avg Completion Rate = AVERAGE(watch_history[completion_pct]) / 100
+
+MRR =
+CALCULATE(SUM(subscribers[monthly_price_usd]), subscribers[is_active] = TRUE())
+
+ARPU = DIVIDE([MRR], [Active Subscribers])
+
+Avg Watch Time / Subscriber = DIVIDE([Total Watch Hours], [Active Subscribers])
+
+Watchlist Entries = COUNTROWS(watchlist)
+
+Watchlist Conversion % =
+DIVIDE(CALCULATE(COUNTROWS(watchlist), watchlist[watched] = TRUE()), [Watchlist Entries])
+
+Originals Watch Hours =
+CALCULATE([Total Watch Hours], titles[is_original] = TRUE())
+
+Originals Share of Hours = DIVIDE([Originals Watch Hours], [Total Watch Hours])
+
+Rating Count = COUNTROWS(ratings)
+
+Review Count = COUNTROWS(reviews)
+
+New Subscribers =
+CALCULATE(
+    DISTINCTCOUNT(subscribers[subscriber_id]),
+    USERELATIONSHIP('Date'[Date], subscribers[signup_date])
+)
+
+Title Watch Hours per $1K Spend =
+DIVIDE(SUM(titles[total_watch_hours]), DIVIDE(SUM(titles[license_cost_usd]), 1000))
+
+Hit Concentration % =
+VAR TopTitleCount = ROUNDUP(COUNTROWS(ALL(titles[title_id])) * 0.10, 0)
+VAR TopTitles =
+    TOPN(
+        TopTitleCount,
+        ADDCOLUMNS(ALL(titles[title_id]), "@Plays", CALCULATE([Plays])),
+        [@Plays], DESC,
+        titles[title_id], ASC
+    )
+RETURN
+    DIVIDE(CALCULATE([Plays], KEEPFILTERS(TopTitles)), CALCULATE([Plays], ALL(titles)))
