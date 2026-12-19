@@ -1,0 +1,7 @@
+table,rows,columns,exact_duplicate_rows,columns_with_nulls
+subscribers,15000,14,0,1
+titles,9000,21,0,1
+watch_history,650000,10,0,0
+ratings,130000,5,0,0
+reviews,110000,7,0,0
+watchlist,65000,5,0,0
