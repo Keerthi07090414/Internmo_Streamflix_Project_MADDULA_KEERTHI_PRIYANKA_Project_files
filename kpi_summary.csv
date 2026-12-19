@@ -1,0 +1,11 @@
+KPI,Value,Unit,Formula,Display Value
+Total Watch Hours,3333467.7333333343,hours,Total viewing minutes ÷ 60,"3,333,467.73 hours"
+Active Rate,74.66000000000001,%,Active subscribers ÷ all subscribers,74.66%
+Churn Rate,25.34,%,Inactive subscribers ÷ all subscribers,25.34%
+Average Completion Rate,65.31070984615384,%,Mean completion percentage across sessions,65.31%
+Monthly Recurring Revenue,175868.51,USD,Sum of active subscriber monthly prices,"$175,868.51"
+ARPU,15.703947673899457,USD / active subscriber,MRR ÷ active subscribers,15.70 USD / active subscriber
+Average Watch Time / Subscriber,297.6576241926363,hours / active subscriber,Total watch hours ÷ active subscribers,297.66 hours / active subscriber
+Watchlist Conversion,46.22769230769231,%,Watched entries ÷ all watchlist entries,46.23%
+Hit Concentration,30.987230769230766,%,Plays from top 900 titles (top 10%) ÷ all plays,30.99%
+Originals Share of Hours,27.16875755569535,%,Original-title watch hours ÷ all watch hours,27.17%
